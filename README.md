@@ -52,39 +52,6 @@ The notebooks here write `.bin.gz` shards. The JSONL export step for the publish
 
 All use [alif-tokenizer](https://huggingface.co/Mateenkhan1122/alif-tokenizer). The model and tokenizer repositories are released under CC BY 4.0.
 
-## Source datasets and targets
-
-Targets are **clean** tokens, counted with the `Qwen/Qwen2.5-0.5B` tokenizer (not alif-tokenizer). They are configured goals, not measured results.
-
-| # | Pipeline | Notebooks | Main | BPE set | Sources |
-|---|---|---|---|---|---|
-| 1 | Urdu | [`urdu/`](notebooks/urdu) (workers A, B) | 5.0B | 190M | [CulturaX](https://huggingface.co/datasets/uonlp/CulturaX), [FineWeb-2](https://huggingface.co/datasets/HuggingFaceFW/fineweb-2), [balagh corpus](https://huggingface.co/datasets/balagh-lm/corpus-v1) |
-| 1 | Urdu RAW | [`urdu_raw/`](notebooks/urdu_raw) (A, B) | 5.0B | 190M | Same as Urdu |
-| 2 | Arabic | [`arabic/`](notebooks/arabic) (A, B) | 5.0B | 130M | [CulturaX](https://huggingface.co/datasets/uonlp/CulturaX), [FineWeb-2](https://huggingface.co/datasets/HuggingFaceFW/fineweb-2), [FineWeb-Edu-Ar](https://huggingface.co/datasets/kaust-generative-ai/fineweb-edu-ar) |
-| 2 | Arabic RAW | [`arabic_raw/`](notebooks/arabic_raw) (A, B) | 5.0B | 130M | Same as Arabic |
-| 3 | English | [`english/`](notebooks/english) | 500M | 50M | [FineWeb](https://huggingface.co/datasets/HuggingFaceFW/fineweb), [FineWeb-Edu](https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu) |
-| 4 | Code | [`code/`](notebooks/code) | 1.0B | 50M | [The Stack (dedup)](https://huggingface.co/datasets/bigcode/the-stack-dedup), [StarCoderData](https://huggingface.co/datasets/bigcode/starcoderdata) |
-| 5 | Math | [`math/`](notebooks/math) | 1.0B | 35M | [OpenMathInstruct-2](https://huggingface.co/datasets/nvidia/OpenMathInstruct-2), [FineMath](https://huggingface.co/datasets/HuggingFaceTB/finemath), [Open-Web-Math](https://huggingface.co/datasets/open-web-math/open-web-math), [MetaMathQA](https://huggingface.co/datasets/meta-math/MetaMathQA) |
-| 6 | Reasoning | [`reasoning/`](notebooks/reasoning) | 500M | 30M | [ARC](https://huggingface.co/datasets/allenai/ai2_arc), [CommonsenseQA](https://huggingface.co/datasets/tau/commonsense_qa), [OpenBookQA](https://huggingface.co/datasets/allenai/openbookqa), [OpenThoughts](https://huggingface.co/datasets/open-thoughts/OpenThoughts-114k), [OpenR1-Math](https://huggingface.co/datasets/open-r1/OpenR1-Math-220k) |
-| 7 | Cybersecurity | [`cybersecurity/`](notebooks/cybersecurity) | 100M | 15M | [C4](https://huggingface.co/datasets/allenai/c4), [Wikipedia](https://huggingface.co/datasets/wikimedia/wikipedia), [Trendyol Cybersecurity](https://huggingface.co/datasets/Trendyol/Trendyol-Cybersecurity-Instruction-Tuning-Dataset), [CyberNative DPO](https://huggingface.co/datasets/CyberNative/Code_Vulnerability_Security_DPO), StarCoderData |
-
-**RAW vs standard:** standard Urdu/Arabic notebooks strip diacritics (harakat); RAW notebooks keep them.
-
-**Source tiers:** tier 1 sources are read first. A fallback (tier 2) source is opened only when the tier 1 sources of the same group are exhausted or disabled.
-
-| Pipeline | Tier 1 | Fallback (tier 2) |
-|---|---|---|
-| Urdu | CulturaX | FineWeb-2, balagh corpus |
-| Arabic | CulturaX | FineWeb-2, FineWeb-Edu-Ar |
-| English | FineWeb (2024-10, 2024-18) | FineWeb-Edu |
-| Code | The Stack, per language | StarCoderData, per language |
-| Math | OpenMathInstruct-2 | FineMath, Open-Web-Math, MetaMathQA |
-| Reasoning | ARC, CommonsenseQA, OpenBookQA | OpenThoughts, OpenR1-Math |
-| Cybersecurity | C4, Wikipedia, Q&A sets, StarCoderData | none |
-
-- **Code** gives Python, JavaScript, C++, Java and Go 20% each.
-- **Cybersecurity** caps each group as a share of the target: C4 up to 100%, code 30%, Wikipedia 25%, Q&A 15%. C4, Wikipedia and code documents are kept only if they match enough security keywords.
-
 ## How the pipeline works
 
 ```mermaid
